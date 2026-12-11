@@ -1,0 +1,39 @@
+$kind: http-request
+name: ""
+url: http://127.0.0.1:9000/store/register/
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: name
+      value: Mmesoma Enem
+      description: ""
+      disabled: false
+    - type: text
+      key: username
+      value: Mbala
+      description: ""
+      disabled: false
+    - type: text
+      key: phone
+      value: "08123678656"
+      description: ""
+      disabled: false
+    - type: text
+      key: email
+      value: mmesomaenem123@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: test@99!
+      description: ""
+      disabled: false
+    - type: file
+      key: image
+      src:
+        - /C:/Users/akosa/OneDrive/Desktop/AbachainLagos/menu.jpg
+      description: ""
+      disabled: false
+order: 1000
