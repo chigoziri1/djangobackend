@@ -1,6 +1,5 @@
 # utils.py
 import logging
-import smtplib
 import uuid
 from django.core.mail import send_mail
 from django.contrib.auth.tokens import default_token_generator
@@ -107,7 +106,7 @@ def send_verification_email(user: Any) -> None:
         f"If you did not create an account, please disregard this email."
     )
 
-    # Don't let an SMTP failure turn a successful registration into a 500
+    # Don't let a mail failure turn a successful registration into a 500
     try:
         send_mail(
             subject=subject,
@@ -115,7 +114,7 @@ def send_verification_email(user: Any) -> None:
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[user.email],
         )
-    except (smtplib.SMTPException, OSError) as exc:
+    except Exception as exc:  # noqa: BLE001 - SMTP or HTTP API failure
         logger.error("Verification email to %s failed: %s", user.email, exc)
 
 
@@ -144,9 +143,13 @@ def send_password_reset_email(user: Any) -> None:
         f"If you did not request a password reset, please ignore this email."
     )
 
-    send_mail(
-        subject=subject,
-        message=message,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[user.email],
-    )
+    # Don't let a mail failure turn the reset request into a 500
+    try:
+        send_mail(
+            subject=subject,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[user.email],
+        )
+    except Exception as exc:  # noqa: BLE001 - SMTP or HTTP API failure
+        logger.error("Password reset email to %s failed: %s", user.email, exc)

@@ -215,13 +215,20 @@ STORAGES = {
 
 # Email (used for account verification and password resets)
 
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend"
+)
 EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
 EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_USE_TLS = True
 EMAIL_TIMEOUT = 10
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL") or EMAIL_HOST_USER
+
+# Brevo HTTP API (works on Render's Free plan, where SMTP ports are blocked)
+BREVO_API_KEY = os.getenv("BREVO_API_KEY")
+EMAIL_SENDER_NAME = os.getenv("EMAIL_SENDER_NAME", "Smart Store")
 
 
 # Flutterwave payment gateway
