@@ -31,6 +31,7 @@ from .utils import (
     PaymentInitializationError,
     initialize_payment,
     send_password_reset_email,
+    send_verification_email,
 )
 
 
@@ -104,6 +105,33 @@ class ActivateAccountView(APIView):
         uid = request.query_params.get("uid")
         token = request.query_params.get("token")
         return self._activate(uid, token)
+
+
+class ResendVerificationView(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        email = (request.data.get("email") or "").strip()
+
+        if not email:
+            return Response(
+                {"error": "Email is required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        user = User.objects.filter(email__iexact=email).first()
+        if user and not user.is_verified:
+            send_verification_email(user)
+
+        # Same response whether or not the account exists, so this endpoint
+        # can't be used to discover which emails are registered.
+        return Response(
+            {
+                "message": "If that account still needs verification, "
+                "a new link has been sent.",
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 class LoginView(APIView):

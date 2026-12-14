@@ -4,6 +4,7 @@ from .views import (
     # Auth Views
     CreateUser,
     ActivateAccountView,
+    ResendVerificationView,
     LoginView,
     UserUpdateView,
     # Product views
@@ -40,6 +41,13 @@ urlpatterns = [
     path("updateuser/", UserUpdateView.as_view(), name="user-update"),
     # http://127.0.0.1:9000/store/verify/
     path("verify/", ActivateAccountView.as_view(), name="api-activate-account"),
+    # Resend the verification email
+    # http://127.0.0.1:9000/store/resend-verification/
+    path(
+        "resend-verification/",
+        ResendVerificationView.as_view(),
+        name="resend-verification",
+    ),
     # =========================================================================
     # PRODUCT MANAGEMENT
     # =========================================================================
