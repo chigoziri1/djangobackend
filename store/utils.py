@@ -93,11 +93,10 @@ def send_verification_email(user: Any) -> None:
     # 2. Compute the cryptographic hash token
     token = default_token_generator.make_token(user)
 
-    # 3. ◄ CHANGE HERE: Point directly to your Frontend Web URL path router!
-    # In production, swap 'localhost:3000' with your live domain (e.g., https://myfrontend.com)
-    FRONTEND_DOMAIN = "http://localhost:3000"
+    # 3. Point directly to the live frontend (set via FRONTEND_DOMAIN on Render)
+    frontend_domain = (getattr(settings, "FRONTEND_DOMAIN", "") or "").rstrip("/")
     frontend_verification_url = (
-        f"{FRONTEND_DOMAIN}/verify-account?uid={uid}&token={token}"
+        f"{frontend_domain}/verify-account?uid={uid}&token={token}"
     )
 
     subject = "Verify Your Email Address"
@@ -131,9 +130,9 @@ def send_password_reset_email(user: Any) -> None:
     # 2. Compute the cryptographic one-time token
     token = default_token_generator.make_token(user)
 
-    # 3. Point to your frontend reset page
-    FRONTEND_DOMAIN = "http://localhost:3000"
-    frontend_reset_url = f"{FRONTEND_DOMAIN}/reset-password?uid={uid}&token={token}"
+    # 3. Point to the live frontend reset page
+    frontend_domain = (getattr(settings, "FRONTEND_DOMAIN", "") or "").rstrip("/")
+    frontend_reset_url = f"{frontend_domain}/reset-password?uid={uid}&token={token}"
 
     subject = "Reset Your Password"
     message = (
